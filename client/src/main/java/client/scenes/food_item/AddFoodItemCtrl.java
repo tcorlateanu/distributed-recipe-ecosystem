@@ -170,10 +170,11 @@ public class AddFoodItemCtrl {
         }
     }
 
+
     /**
      * A helper method which distributes the client to the correct scene
      */
-    public void handleReturnToScene () {
+ /*   public void handleReturnToScene () {
         if(mainCtrl.isCameFromEditIngredients()){
             mainCtrl.showEditIngredients(mainCtrl.getDraftRecipe());
             mainCtrl.setCameFromEditIngredients(false);
@@ -188,6 +189,32 @@ public class AddFoodItemCtrl {
             // otherwise, go to the Food Item Management screen
             mainCtrl.showFoodItemMain();
         }
+    }
+
+
+  */
+    public void handleReturnToScene () {
+        if (mainCtrl.isCameFromEditIngredients()){
+            mainCtrl.showEditIngredients(mainCtrl.getDraftRecipe());
+            mainCtrl.setCameFromEditIngredients(false);
+
+        } else if (mainCtrl.getDraftRecipe() != null && !mainCtrl.isCameFromMainUI()) {
+            // Only go back to Create Recipe if we did NOT come from main UI
+            mainCtrl.showCreateRecipeFromFoodItem();
+
+        } else if (cameFromShoppingList) {
+            mainCtrl.showShoppingListDialogBox(ingredientName);
+
+        } else if (cameFromAddRecipeToShoppingList) {
+            mainCtrl.showAddRecipeToShoppingListDialogBox(ingredientName);
+
+        } else {
+            // Main UI or default case
+            mainCtrl.showFoodItemMain();
+        }
+
+        // Reset the main-UI flag so it doesn’t affect future navigations
+        mainCtrl.setCameFromMainUI(false);
     }
 
 

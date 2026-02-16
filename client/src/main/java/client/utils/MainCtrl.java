@@ -25,6 +25,19 @@ import recipes.Recipe;
 
 public class MainCtrl {
 
+
+
+    private boolean cameFromMainUI = false;
+
+    public boolean isCameFromMainUI() {
+        return cameFromMainUI;
+    }
+
+    public void setCameFromMainUI(boolean cameFromMainUI) {
+        this.cameFromMainUI = cameFromMainUI;
+    }
+
+
     private enum Screen {
         MAIN_MENU,
         EDIT_INSTRUCTIONS,
@@ -273,6 +286,7 @@ public class MainCtrl {
      * A method which switches to the scene for displaying all food items
      */
     public void showFoodItemMain() {
+        cameFromMainUI = false;
         currentScreen = Screen.FOOD_ITEM_MAIN;
         primaryStage.setTitle("Food Item Main");
         primaryStage.setScene(foodItemMain);

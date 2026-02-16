@@ -504,6 +504,7 @@ public class MainUICtrl {
     }
 
     private void handleGoToFoodItems() {
+        mainCtrl.setCameFromMainUI(true);
         mainCtrl.showFoodItemMain();
     }
 
